@@ -248,18 +248,19 @@ No authorization required
 
 ## get_info_push
 
-> Vec<models::InfoPush> get_info_push(require, include)
+> Vec<models::InfoPush> get_info_push(require, include, discover)
 Show Information Notices
 
-IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  `include` is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \"any of\" search.  `require` is used to limit what Information Pushes should be included in the response. This is usually used in combination with `include`, and is an \"all of\" search.
+IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**require** | Option<**String**> | Tags to include (comma-separated). All of the tags needs to be present. |  |
-**include** | Option<**String**> | Tags to include (comma-separated). Any of the tags needs to be present. |  |
+**require** | [**Vec<String>**](String.md) | Filter by tags. An entry needs all of them. | [required] |
+**include** | [**Vec<String>**](String.md) | Filter by tags. An entry needs at least one of them. | [required] |
+**discover** | Option<**bool**> |  |  |
 
 ### Return type
 

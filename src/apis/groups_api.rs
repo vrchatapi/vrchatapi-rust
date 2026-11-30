@@ -239,6 +239,7 @@ pub enum GetGroupAuditLogEntryTypesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetGroupAuditLogsError {
+    Status400(models::Error),
     Status401(models::Error),
     Status403(models::Error),
     Status404(models::Error),
@@ -1854,9 +1855,9 @@ pub async fn get_group_audit_logs(
     offset: Option<i32>,
     start_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     end_date: Option<chrono::DateTime<chrono::FixedOffset>>,
-    actor_ids: Option<&str>,
-    event_types: Option<&str>,
-    target_ids: Option<&str>,
+    actor_ids: Option<Vec<String>>,
+    event_types: Option<Vec<String>>,
+    target_ids: Option<Vec<String>>,
 ) -> Result<models::PaginatedGroupAuditLogList, Error<GetGroupAuditLogsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_group_id = group_id;
@@ -1888,13 +1889,61 @@ pub async fn get_group_audit_logs(
         req_builder = req_builder.query(&[("endDate", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_actor_ids {
-        req_builder = req_builder.query(&[("actorIds", &param_value.to_string())]);
+        req_builder = match "multi" {
+            "multi" => req_builder.query(
+                &param_value
+                    .into_iter()
+                    .map(|p| ("actorIds".to_owned(), p.to_string()))
+                    .collect::<Vec<(std::string::String, std::string::String)>>(),
+            ),
+            _ => req_builder.query(&[(
+                "actorIds",
+                &param_value
+                    .into_iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]),
+        };
     }
     if let Some(ref param_value) = p_query_event_types {
-        req_builder = req_builder.query(&[("eventTypes", &param_value.to_string())]);
+        req_builder = match "multi" {
+            "multi" => req_builder.query(
+                &param_value
+                    .into_iter()
+                    .map(|p| ("eventTypes".to_owned(), p.to_string()))
+                    .collect::<Vec<(std::string::String, std::string::String)>>(),
+            ),
+            _ => req_builder.query(&[(
+                "eventTypes",
+                &param_value
+                    .into_iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]),
+        };
     }
     if let Some(ref param_value) = p_query_target_ids {
-        req_builder = req_builder.query(&[("targetIds", &param_value.to_string())]);
+        req_builder = match "multi" {
+            "multi" => req_builder.query(
+                &param_value
+                    .into_iter()
+                    .map(|p| ("targetIds".to_owned(), p.to_string()))
+                    .collect::<Vec<(std::string::String, std::string::String)>>(),
+            ),
+            _ => req_builder.query(&[(
+                "targetIds",
+                &param_value
+                    .into_iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]),
+        };
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());

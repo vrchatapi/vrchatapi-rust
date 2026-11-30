@@ -786,9 +786,9 @@ Name | Type | Description  | Required | Notes
 **offset** | Option<**i32**> | A zero-based offset from the default object sorting from where search results start. |  |
 **start_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> | The start date of the search range. |  |
 **end_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> | The end date of the search range. |  |
-**actor_ids** | Option<**String**> | The comma-separated actor ids to search for. |  |
-**event_types** | Option<**String**> | The comma-separated event types to search for. |  |
-**target_ids** | Option<**String**> | The comma-separated target ids to search for. |  |
+**actor_ids** | Option<[**Vec<String>**](String.md)> | Filter by the users who performed the action. |  |
+**event_types** | Option<[**Vec<String>**](String.md)> | Filter by event type. |  |
+**target_ids** | Option<[**Vec<String>**](String.md)> | Filter by the IDs the actions were taken on. |  |
 
 ### Return type
 

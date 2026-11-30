@@ -494,24 +494,57 @@ pub async fn get_health(
     }
 }
 
-/// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  `include` is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \"any of\" search.  `require` is used to limit what Information Pushes should be included in the response. This is usually used in combination with `include`, and is an \"all of\" search.
+/// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
 pub async fn get_info_push(
     configuration: &configuration::Configuration,
-    require: Option<&str>,
-    include: Option<&str>,
+    require: Vec<String>,
+    include: Vec<String>,
+    discover: Option<bool>,
 ) -> Result<Vec<models::InfoPush>, Error<GetInfoPushError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_require = require;
     let p_query_include = include;
+    let p_query_discover = discover;
 
     let uri_str = format!("{}/infoPush", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
-    if let Some(ref param_value) = p_query_require {
-        req_builder = req_builder.query(&[("require", &param_value.to_string())]);
-    }
-    if let Some(ref param_value) = p_query_include {
-        req_builder = req_builder.query(&[("include", &param_value.to_string())]);
+    req_builder = match "multi" {
+        "multi" => req_builder.query(
+            &p_query_require
+                .into_iter()
+                .map(|p| ("require".to_owned(), p.to_string()))
+                .collect::<Vec<(std::string::String, std::string::String)>>(),
+        ),
+        _ => req_builder.query(&[(
+            "require",
+            &p_query_require
+                .into_iter()
+                .map(|p| p.to_string())
+                .collect::<Vec<String>>()
+                .join(",")
+                .to_string(),
+        )]),
+    };
+    req_builder = match "multi" {
+        "multi" => req_builder.query(
+            &p_query_include
+                .into_iter()
+                .map(|p| ("include".to_owned(), p.to_string()))
+                .collect::<Vec<(std::string::String, std::string::String)>>(),
+        ),
+        _ => req_builder.query(&[(
+            "include",
+            &p_query_include
+                .into_iter()
+                .map(|p| p.to_string())
+                .collect::<Vec<String>>()
+                .join(",")
+                .to_string(),
+        )]),
+    };
+    if let Some(ref param_value) = p_query_discover {
+        req_builder = req_builder.query(&[("discover", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
