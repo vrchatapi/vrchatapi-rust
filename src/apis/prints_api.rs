@@ -33,6 +33,7 @@ pub enum GetPrintError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetUserPrintsError {
+    Status400(models::Error),
     Status401(models::Error),
     Status403(models::Error),
     UnknownValue(serde_json::Value),
@@ -212,9 +213,13 @@ pub async fn get_print(
 pub async fn get_user_prints(
     configuration: &configuration::Configuration,
     user_id: &str,
+    n: Option<i32>,
+    offset: Option<i32>,
 ) -> Result<Vec<models::Print>, Error<GetUserPrintsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_user_id = user_id;
+    let p_query_n = n;
+    let p_query_offset = offset;
 
     let uri_str = format!(
         "{}/prints/user/{userId}",
@@ -223,6 +228,12 @@ pub async fn get_user_prints(
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_query_n {
+        req_builder = req_builder.query(&[("n", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_offset {
+        req_builder = req_builder.query(&[("offset", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }

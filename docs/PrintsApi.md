@@ -106,7 +106,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_user_prints
 
-> Vec<models::Print> get_user_prints(user_id)
+> Vec<models::Print> get_user_prints(user_id, n, offset)
 Get Own Prints
 
 Returns a list of all prints of the user. User id has to be your own userId, as you can't request other user's prints.
@@ -117,6 +117,8 @@ Returns a list of all prints of the user. User id has to be your own userId, as 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **user_id** | **String** | Must be a valid user ID. | [required] |
+**n** | Option<**i32**> | The number of prints to return. |  |
+**offset** | Option<**i32**> | A zero-based offset from the default object sorting from where search results start. |  |
 
 ### Return type
 
