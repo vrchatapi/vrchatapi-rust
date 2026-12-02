@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **friend_occupants** | **Vec<serde_json::Value>** |  | 
 **full** | **bool** |  | [default to false]
 **group_access_type** | Option<[**models::GroupAccessType**](GroupAccessType.md)> |  | [optional]
+**has_capacity_for_you** | Option<**bool**> |  | [optional]
 **id** | **String** | InstanceID can be \"offline\" on User profiles if you are not friends with that user and \"private\" if you are friends and user is in private instance. | 
 **instance_id** | **String** | InstanceID can be \"offline\" on User profiles if you are not friends with that user and \"private\" if you are friends and user is in private instance. | 
 **language_ratio** | **std::collections::HashMap<String, serde_json::Value>** |  | 

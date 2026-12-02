@@ -42,6 +42,8 @@ pub struct LimitedInstance {
     pub full: bool,
     #[serde(rename = "groupAccessType", skip_serializing_if = "Option::is_none")]
     pub group_access_type: Option<models::GroupAccessType>,
+    #[serde(rename = "hasCapacityForYou", skip_serializing_if = "Option::is_none")]
+    pub has_capacity_for_you: Option<bool>,
     /// InstanceID can be \"offline\" on User profiles if you are not friends with that user and \"private\" if you are friends and user is in private instance.
     #[serde(rename = "id")]
     pub id: String,
@@ -168,6 +170,7 @@ impl LimitedInstance {
             friend_occupants,
             full,
             group_access_type: None,
+            has_capacity_for_you: None,
             id,
             instance_id,
             language_ratio,
