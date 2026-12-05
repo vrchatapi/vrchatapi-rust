@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **listing_date** | Option<**String**> |  | 
 **lock** | Option<**bool**> |  | [optional]
 **lowest_price** | Option<**i32**> |  | [optional]
+**major_updated_at** | **chrono::DateTime<chrono::FixedOffset>** |  | 
 **name** | **String** |  | 
 **pending_upload** | Option<**bool**> |  | [optional][default to false]
 **performance** | [**models::AvatarPerformance**](AvatarPerformance.md) |  | 

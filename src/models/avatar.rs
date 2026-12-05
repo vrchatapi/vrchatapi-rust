@@ -49,6 +49,8 @@ pub struct Avatar {
     pub lock: Option<bool>,
     #[serde(rename = "lowestPrice", skip_serializing_if = "Option::is_none")]
     pub lowest_price: Option<i32>,
+    #[serde(rename = "major_updated_at")]
+    pub major_updated_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "pendingUpload", skip_serializing_if = "Option::is_none")]
@@ -92,6 +94,7 @@ impl Avatar {
         id: String,
         image_url: String,
         listing_date: Option<String>,
+        major_updated_at: chrono::DateTime<chrono::FixedOffset>,
         name: String,
         performance: models::AvatarPerformance,
         release_status: models::ReleaseStatus,
@@ -121,6 +124,7 @@ impl Avatar {
             listing_date,
             lock: None,
             lowest_price: None,
+            major_updated_at,
             name,
             pending_upload: None,
             performance,

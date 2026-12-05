@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **instances** | Option<[**Vec<Vec<serde_json::Value>>**](Vec.md)> | Will always be an empty list when unauthenticated. | [optional]
 **is_hype_train_eligible** | Option<**bool**> |  | [optional]
 **labs_publication_date** | **String** |  | 
+**major_updated_at** | **chrono::DateTime<chrono::FixedOffset>** |  | 
 **name** | **String** |  | 
 **namespace** | Option<**String**> |  | [optional]
 **occupants** | Option<**i32**> | Will always be `0` when unauthenticated. | [optional][default to 0]

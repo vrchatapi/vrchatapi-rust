@@ -39,6 +39,8 @@ pub struct LimitedWorld {
     pub is_hype_train_eligible: Option<bool>,
     #[serde(rename = "labsPublicationDate")]
     pub labs_publication_date: String,
+    #[serde(rename = "major_updated_at")]
+    pub major_updated_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "occupants")]
@@ -94,6 +96,7 @@ impl LimitedWorld {
         id: String,
         image_url: String,
         labs_publication_date: String,
+        major_updated_at: chrono::DateTime<chrono::FixedOffset>,
         name: String,
         occupants: i32,
         organization: String,
@@ -119,6 +122,7 @@ impl LimitedWorld {
             image_url,
             is_hype_train_eligible: None,
             labs_publication_date,
+            major_updated_at,
             name,
             occupants,
             organization,

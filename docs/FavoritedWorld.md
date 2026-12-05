@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **image_url** | **String** |  | 
 **is_hype_train_eligible** | Option<**bool**> |  | [optional]
 **labs_publication_date** | Option<**String**> |  | [optional]
+**major_updated_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **name** | **String** |  | 
 **occupants** | Option<**i32**> |  | [optional][default to 0]
 **organization** | Option<**String**> |  | [optional][default to vrchat]

@@ -50,6 +50,8 @@ pub struct FavoritedWorld {
         skip_serializing_if = "Option::is_none"
     )]
     pub labs_publication_date: Option<String>,
+    #[serde(rename = "major_updated_at", skip_serializing_if = "Option::is_none")]
+    pub major_updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "occupants", skip_serializing_if = "Option::is_none")]
@@ -123,6 +125,7 @@ impl FavoritedWorld {
             image_url,
             is_hype_train_eligible: None,
             labs_publication_date: None,
+            major_updated_at: None,
             name,
             occupants: None,
             organization: None,

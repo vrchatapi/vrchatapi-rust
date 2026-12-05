@@ -48,6 +48,8 @@ pub struct World {
     pub is_hype_train_eligible: Option<bool>,
     #[serde(rename = "labsPublicationDate")]
     pub labs_publication_date: String,
+    #[serde(rename = "major_updated_at")]
+    pub major_updated_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "namespace", skip_serializing_if = "Option::is_none")]
@@ -115,6 +117,7 @@ impl World {
         id: String,
         image_url: String,
         labs_publication_date: String,
+        major_updated_at: chrono::DateTime<chrono::FixedOffset>,
         name: String,
         organization: String,
         popularity: i32,
@@ -145,6 +148,7 @@ impl World {
             instances: None,
             is_hype_train_eligible: None,
             labs_publication_date,
+            major_updated_at,
             name,
             namespace: None,
             occupants: None,
