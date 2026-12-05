@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**delete_group_gallery**](GroupsApi.md#delete_group_gallery) | **DELETE** /groups/{groupId}/galleries/{groupGalleryId} | Delete Group Gallery
 [**delete_group_gallery_image**](GroupsApi.md#delete_group_gallery_image) | **DELETE** /groups/{groupId}/galleries/{groupGalleryId}/images/{groupGalleryImageId} | Delete Group Gallery Image
 [**delete_group_invite**](GroupsApi.md#delete_group_invite) | **DELETE** /groups/{groupId}/invites/{userId} | Delete User Invite
+[**delete_group_nameplate_image**](GroupsApi.md#delete_group_nameplate_image) | **DELETE** /groups/{groupId}/nameplate/image | Delete Group Nameplate Image
 [**delete_group_post**](GroupsApi.md#delete_group_post) | **DELETE** /groups/{groupId}/posts/{notificationId} | Delete a Group post
 [**delete_group_role**](GroupsApi.md#delete_group_role) | **DELETE** /groups/{groupId}/roles/{groupRoleId} | Delete Group Role
 [**get_group**](GroupsApi.md#get_group) | **GET** /groups/{groupId} | Get Group by ID
@@ -34,6 +35,7 @@ Method | HTTP request | Description
 [**get_group_invites**](GroupsApi.md#get_group_invites) | **GET** /groups/{groupId}/invites | Get Group Invites Sent
 [**get_group_member**](GroupsApi.md#get_group_member) | **GET** /groups/{groupId}/members/{userId} | Get Group Member
 [**get_group_members**](GroupsApi.md#get_group_members) | **GET** /groups/{groupId}/members | List Group Members
+[**get_group_nameplate_image**](GroupsApi.md#get_group_nameplate_image) | **GET** /groups/{groupId}/nameplate/image | Get Group Nameplate Image
 [**get_group_permissions**](GroupsApi.md#get_group_permissions) | **GET** /groups/{groupId}/permissions | List Group Permissions
 [**get_group_posts**](GroupsApi.md#get_group_posts) | **GET** /groups/{groupId}/posts | Get posts from a Group
 [**get_group_requests**](GroupsApi.md#get_group_requests) | **GET** /groups/{groupId}/requests | Get Group Join Requests
@@ -56,6 +58,7 @@ Method | HTTP request | Description
 [**update_group_post**](GroupsApi.md#update_group_post) | **PUT** /groups/{groupId}/posts/{notificationId} | Edits a Group post
 [**update_group_representation**](GroupsApi.md#update_group_representation) | **PUT** /groups/{groupId}/representation | Update Group Representation
 [**update_group_role**](GroupsApi.md#update_group_role) | **PUT** /groups/{groupId}/roles/{groupRoleId} | Update Group Role
+[**upload_group_nameplate_image**](GroupsApi.md#upload_group_nameplate_image) | **POST** /groups/{groupId}/nameplate/image | Upload Group Nameplate Image
 
 
 
@@ -615,6 +618,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## delete_group_nameplate_image
+
+> models::GroupNameplate delete_group_nameplate_image(group_id)
+Delete Group Nameplate Image
+
+Removes the group's nameplate image and resets its anchor to `centered`. A group without one answers the same.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**group_id** | **String** | Must be a valid group ID. | [required] |
+
+### Return type
+
+[**models::GroupNameplate**](GroupNameplate.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## delete_group_post
 
 > models::Success delete_group_post(group_id, notification_id)
@@ -987,6 +1020,36 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**Vec<models::GroupMember>**](GroupMember.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_group_nameplate_image
+
+> models::GroupNameplate get_group_nameplate_image(group_id)
+Get Group Nameplate Image
+
+Returns the group's nameplate image and its anchor.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**group_id** | **String** | Must be a valid group ID. | [required] |
+
+### Return type
+
+[**models::GroupNameplate**](GroupNameplate.md)
 
 ### Authorization
 
@@ -1685,6 +1748,38 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## upload_group_nameplate_image
+
+> models::GroupNameplate upload_group_nameplate_image(group_id, file, nameplate_anchor)
+Upload Group Nameplate Image
+
+Sets the group's nameplate image and its anchor.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**group_id** | **String** | Must be a valid group ID. | [required] |
+**file** | **crate::patches::better_file_upload::File<'_>** | The binary blob of the png file. | [required] |
+**nameplate_anchor** | Option<[**models::GroupNameplateAnchor**](GroupNameplateAnchor.md)> |  |  |
+
+### Return type
+
+[**models::GroupNameplate**](GroupNameplate.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+- **Content-Type**: multipart/form-data
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

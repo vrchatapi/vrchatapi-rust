@@ -243,6 +243,9 @@ docs/GroupAuditLogGroupUserBan.md
 docs/GroupAuditLogGroupUserUnban.md
 docs/GroupAuditLogIntegerChange.md
 docs/GroupAuditLogJoinStateChange.md
+docs/GroupAuditLogNameplateAnchorChange.md
+docs/GroupAuditLogNullableFileIdChange.md
+docs/GroupAuditLogNullableIntegerChange.md
 docs/GroupAuditLogStringChange.md
 docs/GroupAuditLogStringListChange.md
 docs/GroupAuditLogUnknown.md
@@ -261,6 +264,8 @@ docs/GroupMemberLimitedUser.md
 docs/GroupMemberSearchResponse.md
 docs/GroupMemberStatus.md
 docs/GroupMyMember.md
+docs/GroupNameplate.md
+docs/GroupNameplateAnchor.md
 docs/GroupPermission.md
 docs/GroupPermissions.md
 docs/GroupPost.md
@@ -431,7 +436,6 @@ docs/NotificationV2DetailsBoop.md
 docs/NotificationV2GroupAnnouncement.md
 docs/NotificationV2GroupInvite.md
 docs/NotificationV2Response.md
-docs/NotificationV2Type.md
 docs/NotificationV2Unknown.md
 docs/NotificationVoteToKick.md
 docs/NotificationsApi.md
@@ -937,6 +941,9 @@ src/models/group_audit_log_group_user_ban.rs
 src/models/group_audit_log_group_user_unban.rs
 src/models/group_audit_log_integer_change.rs
 src/models/group_audit_log_join_state_change.rs
+src/models/group_audit_log_nameplate_anchor_change.rs
+src/models/group_audit_log_nullable_file_id_change.rs
+src/models/group_audit_log_nullable_integer_change.rs
 src/models/group_audit_log_string_change.rs
 src/models/group_audit_log_string_list_change.rs
 src/models/group_audit_log_unknown.rs
@@ -955,6 +962,8 @@ src/models/group_member_limited_user.rs
 src/models/group_member_search_response.rs
 src/models/group_member_status.rs
 src/models/group_my_member.rs
+src/models/group_nameplate.rs
+src/models/group_nameplate_anchor.rs
 src/models/group_permission.rs
 src/models/group_permissions.rs
 src/models/group_post.rs
@@ -1120,7 +1129,6 @@ src/models/notification_v2_details_boop.rs
 src/models/notification_v2_group_announcement.rs
 src/models/notification_v2_group_invite.rs
 src/models/notification_v2_response.rs
-src/models/notification_v2_type.rs
 src/models/notification_v2_unknown.rs
 src/models/notification_vote_to_kick.rs
 src/models/o_auth_redirect_code.rs

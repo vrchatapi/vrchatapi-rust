@@ -12,6 +12,7 @@ pub struct UpdateInstanceRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub calendar_entry_id: Option<Option<String>>,
+    /// The name shown for the instance. `null` is refused; an empty string sets it to `\"\"`.
     #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
     pub display_name: Option<String>,
 }

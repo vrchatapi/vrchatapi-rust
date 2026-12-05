@@ -2,6 +2,8 @@ use super::{configuration, ContentType, Error};
 use crate::{apis::ResponseContent, models};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
+use tokio::fs::File as TokioFile;
+use tokio_util::codec::{BytesCodec, FramedRead};
 
 /// struct for typed errors of method [`add_group_gallery_image`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -186,6 +188,15 @@ pub enum DeleteGroupInviteError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_group_nameplate_image`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteGroupNameplateImageError {
+    Status401(models::Error),
+    Status403(models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`delete_group_post`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -302,6 +313,15 @@ pub enum GetGroupMembersError {
     Status400(models::Error),
     Status401(models::Error),
     Status404(models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_group_nameplate_image`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetGroupNameplateImageError {
+    Status401(models::Error),
+    Status403(models::Error),
     UnknownValue(serde_json::Value),
 }
 
@@ -517,6 +537,16 @@ pub enum UpdateGroupRepresentationError {
 pub enum UpdateGroupRoleError {
     Status400(models::Error),
     Status401(models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`upload_group_nameplate_image`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UploadGroupNameplateImageError {
+    Status400(models::Error),
+    Status401(models::Error),
+    Status403(models::Error),
     UnknownValue(serde_json::Value),
 }
 
@@ -1557,6 +1587,62 @@ pub async fn delete_group_invite(
     }
 }
 
+/// Removes the group's nameplate image and resets its anchor to `centered`. A group without one answers the same.
+pub async fn delete_group_nameplate_image(
+    configuration: &configuration::Configuration,
+    group_id: &str,
+) -> Result<models::GroupNameplate, Error<DeleteGroupNameplateImageError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_group_id = group_id;
+
+    let uri_str = format!(
+        "{}/groups/{groupId}/nameplate/image",
+        configuration.base_path,
+        groupId = crate::apis::urlencode(p_path_group_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        if configuration.debug {
+            log::debug!("delete_group_nameplate_image returned: {content}");
+        }
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GroupNameplate`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GroupNameplate`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        if configuration.debug {
+            log::debug!("delete_group_nameplate_image returned: {content}");
+        }
+        let entity: Option<DeleteGroupNameplateImageError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
 /// Delete a Group post
 pub async fn delete_group_post(
     configuration: &configuration::Configuration,
@@ -2366,6 +2452,60 @@ pub async fn get_group_members(
             log::debug!("get_group_members returned: {content}");
         }
         let entity: Option<GetGroupMembersError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Returns the group's nameplate image and its anchor.
+pub async fn get_group_nameplate_image(
+    configuration: &configuration::Configuration,
+    group_id: &str,
+) -> Result<models::GroupNameplate, Error<GetGroupNameplateImageError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_group_id = group_id;
+
+    let uri_str = format!(
+        "{}/groups/{groupId}/nameplate/image",
+        configuration.base_path,
+        groupId = crate::apis::urlencode(p_path_group_id)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        if configuration.debug {
+            log::debug!("get_group_nameplate_image returned: {content}");
+        }
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GroupNameplate`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GroupNameplate`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        if configuration.debug {
+            log::debug!("get_group_nameplate_image returned: {content}");
+        }
+        let entity: Option<GetGroupNameplateImageError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,
@@ -3657,6 +3797,73 @@ pub async fn update_group_role(
             log::debug!("update_group_role returned: {content}");
         }
         let entity: Option<UpdateGroupRoleError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Sets the group's nameplate image and its anchor.
+pub async fn upload_group_nameplate_image(
+    configuration: &configuration::Configuration,
+    group_id: &str,
+    file: crate::patches::better_file_upload::File<'_>,
+    nameplate_anchor: Option<models::GroupNameplateAnchor>,
+) -> Result<models::GroupNameplate, Error<UploadGroupNameplateImageError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_group_id = group_id;
+    let p_form_file = file;
+    let p_form_nameplate_anchor = nameplate_anchor;
+
+    let uri_str = format!(
+        "{}/groups/{groupId}/nameplate/image",
+        configuration.base_path,
+        groupId = crate::apis::urlencode(p_path_group_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    let mut multipart_form = reqwest::multipart::Form::new();
+    multipart_form = multipart_form.part("file", p_form_file.get_multipart().await?);
+    if let Some(param_value) = p_form_nameplate_anchor {
+        multipart_form =
+            multipart_form.text("nameplateAnchor", serde_json::to_string(&param_value)?);
+    }
+    req_builder = req_builder.multipart(multipart_form);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        if configuration.debug {
+            log::debug!("upload_group_nameplate_image returned: {content}");
+        }
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GroupNameplate`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GroupNameplate`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        if configuration.debug {
+            log::debug!("upload_group_nameplate_image returned: {content}");
+        }
+        let entity: Option<UploadGroupNameplateImageError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,

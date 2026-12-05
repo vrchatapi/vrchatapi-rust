@@ -24,8 +24,12 @@ pub struct GroupAuditLogDataGroupUpdate {
     pub links: Option<models::GroupAuditLogStringListChange>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<models::GroupAuditLogStringChange>,
+    #[serde(rename = "nameplateAnchor", skip_serializing_if = "Option::is_none")]
+    pub nameplate_anchor: Option<models::GroupAuditLogNameplateAnchorChange>,
     #[serde(rename = "nameplateId", skip_serializing_if = "Option::is_none")]
-    pub nameplate_id: Option<models::GroupAuditLogFileIdChange>,
+    pub nameplate_id: Option<models::GroupAuditLogNullableFileIdChange>,
+    #[serde(rename = "nameplateVersion", skip_serializing_if = "Option::is_none")]
+    pub nameplate_version: Option<models::GroupAuditLogNullableIntegerChange>,
     #[serde(rename = "rules", skip_serializing_if = "Option::is_none")]
     pub rules: Option<models::GroupAuditLogStringChange>,
     #[serde(rename = "shortCode", skip_serializing_if = "Option::is_none")]
@@ -46,7 +50,9 @@ impl GroupAuditLogDataGroupUpdate {
             languages: None,
             links: None,
             name: None,
+            nameplate_anchor: None,
             nameplate_id: None,
+            nameplate_version: None,
             rules: None,
             short_code: None,
             tags: None,

@@ -259,7 +259,7 @@ IPS (Info Push System) is a system for VRChat to push out dynamic information to
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **require** | [**Vec<String>**](String.md) | Filter by tags. An entry needs all of them. | [required] |
-**include** | [**Vec<String>**](String.md) | Filter by tags. An entry needs at least one of them. | [required] |
+**include** | [**Vec<String>**](String.md) | Filter by tags. An entry needs at least one of them. An empty `include` filters nothing. | [required] |
 **discover** | Option<**bool**> |  |  |
 
 ### Return type

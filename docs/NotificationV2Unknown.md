@@ -33,7 +33,7 @@ Name | Type | Description | Notes
 **updated_at** | **chrono::DateTime<chrono::FixedOffset>** |  | 
 **version** | **i32** |  | [default to 2]
 **data** | [**models::NotificationV2Data**](NotificationV2Data.md) |  | 
-**r#type** | [**models::NotificationV2Type**](NotificationV2Type.md) |  | 
+**r#type** | **String** |  | [default to group.announcement]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

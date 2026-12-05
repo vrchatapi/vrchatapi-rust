@@ -9,14 +9,14 @@ pub struct NotificationV2Unknown {
     #[serde(rename = "data")]
     pub data: models::NotificationV2Data,
     #[serde(rename = "type")]
-    pub r#type: models::NotificationV2Type,
+    pub r#type: String,
 }
 
 impl NotificationV2Unknown {
     pub fn new(
         notification_v2_base: models::NotificationV2Base,
         data: models::NotificationV2Data,
-        r#type: models::NotificationV2Type,
+        r#type: String,
     ) -> NotificationV2Unknown {
         NotificationV2Unknown {
             notification_v2_base,
