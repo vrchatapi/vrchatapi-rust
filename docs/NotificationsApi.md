@@ -266,7 +266,7 @@ Retrieve all of the current user's notifications.
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**limit** | Option<**i32**> | The maximum number of entries to get. |  |
+**limit** | Option<**i32**> | The maximum number of notifications to get. The route returns no more than one page, and takes no offset. |  |
 
 ### Return type
 
