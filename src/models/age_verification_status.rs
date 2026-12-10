@@ -1,17 +1,29 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Age verification status of the user: * `18+` (`plus18`) - User is age-verified and 18 or older. * `hidden` - Age verification status is hidden. * `verified` - *(Obsolete)* Legacy verified status.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(untagged)]
+/// `verified` is obsolete.  User who have verified and are 18+ can switch to `plus18` status.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum AgeVerificationStatus {
-    Plus18(String),
-    Hidden(String),
-    Verified(String),
+    #[serde(rename = "18+")]
+    plus18,
+    #[serde(rename = "hidden")]
+    hidden,
+    #[serde(rename = "verified")]
+    verified,
+}
+
+impl std::fmt::Display for AgeVerificationStatus {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        match self {
+            Self::plus18 => write!(f, "18+"),
+            Self::hidden => write!(f, "hidden"),
+            Self::verified => write!(f, "verified"),
+        }
+    }
 }
 
 impl Default for AgeVerificationStatus {
-    fn default() -> Self {
-        Self::Plus18(Default::default())
+    fn default() -> AgeVerificationStatus {
+        Self::plus18
     }
 }
