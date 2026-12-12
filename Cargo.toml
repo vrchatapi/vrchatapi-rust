@@ -1,6 +1,6 @@
 [package]
 name = "vrchatapi"
-version = "1.23.1-nightly.33"
+version = "1.24.0"
 authors = ["vrchatapi.lpv0t@aries.fyi"]
 description = "VRChat API Client for Rust"
 license = "MIT"
