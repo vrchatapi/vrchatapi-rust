@@ -6,6 +6,11 @@ use serde::{Deserialize, Serialize};
 pub struct UpdateUserRequest {
     #[serde(rename = "acceptedTOSVersion", skip_serializing_if = "Option::is_none")]
     pub accepted_tos_version: Option<i32>,
+    #[serde(
+        rename = "ageVerificationStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub age_verification_status: Option<models::AgeVerificationStatus>,
     #[serde(rename = "allowAvatarCopying", skip_serializing_if = "Option::is_none")]
     pub allow_avatar_copying: Option<bool>,
     /// The \"Allow Worlds to Count Friends in Instance\" setting, introduced under [Udon Methods for Friend Info](https://ask.vrchat.com/t/developer-update-24-september-2026/48972#p-90922-udon-methods-for-friend-info-13) in the Developer Update of September 24, 2026.
@@ -65,6 +70,7 @@ impl UpdateUserRequest {
     pub fn new() -> UpdateUserRequest {
         UpdateUserRequest {
             accepted_tos_version: None,
+            age_verification_status: None,
             allow_avatar_copying: None,
             allow_worlds_to_count_friends_in_instance: None,
             birthday: None,
