@@ -4,6 +4,9 @@ use serde::{Deserialize, Serialize};
 #[serde_with::serde_as]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct World {
+    /// The author's account of how AI was used in the world. Empty when the author gave none.
+    #[serde(rename = "aiDisclosure")]
+    pub ai_disclosure: String,
     #[serde(rename = "authorIconUrl", skip_serializing_if = "Option::is_none")]
     pub author_icon_url: Option<String>,
     /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
@@ -107,6 +110,7 @@ pub struct World {
 
 impl World {
     pub fn new(
+        ai_disclosure: String,
         author_id: String,
         author_name: String,
         capacity: i32,
@@ -132,6 +136,7 @@ impl World {
         visits: i32,
     ) -> World {
         World {
+            ai_disclosure,
             author_icon_url: None,
             author_id,
             author_name,

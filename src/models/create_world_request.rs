@@ -4,6 +4,8 @@ use serde::{Deserialize, Serialize};
 #[serde_with::serde_as]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CreateWorldRequest {
+    #[serde(rename = "aiDisclosure", skip_serializing_if = "Option::is_none")]
+    pub ai_disclosure: Option<String>,
     #[serde(rename = "assetUrl")]
     pub asset_url: String,
     #[serde(rename = "assetVersion", skip_serializing_if = "Option::is_none")]
@@ -40,6 +42,7 @@ pub struct CreateWorldRequest {
 impl CreateWorldRequest {
     pub fn new(asset_url: String, image_url: String, name: String) -> CreateWorldRequest {
         CreateWorldRequest {
+            ai_disclosure: None,
             asset_url,
             asset_version: None,
             author_id: None,

@@ -71,6 +71,8 @@ pub struct RepresentedGroup {
     pub privacy: Option<models::GroupPrivacy>,
     #[serde(rename = "shortCode", skip_serializing_if = "Option::is_none")]
     pub short_code: Option<String>,
+    #[serde(rename = "storeId", skip_serializing_if = "Option::is_none")]
+    pub store_id: Option<String>,
 }
 
 impl RepresentedGroup {
@@ -93,6 +95,7 @@ impl RepresentedGroup {
             owner_id: None,
             privacy: None,
             short_code: None,
+            store_id: None,
         }
     }
 }

@@ -4,6 +4,8 @@ use serde::{Deserialize, Serialize};
 #[serde_with::serde_as]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UpdateWorldRequest {
+    #[serde(rename = "aiDisclosure", skip_serializing_if = "Option::is_none")]
+    pub ai_disclosure: Option<String>,
     #[serde(rename = "assetUrl", skip_serializing_if = "Option::is_none")]
     pub asset_url: Option<String>,
     #[serde(rename = "assetVersion", skip_serializing_if = "Option::is_none")]
@@ -58,6 +60,7 @@ pub struct UpdateWorldRequest {
 impl UpdateWorldRequest {
     pub fn new() -> UpdateWorldRequest {
         UpdateWorldRequest {
+            ai_disclosure: None,
             asset_url: None,
             asset_version: None,
             author_id: None,
