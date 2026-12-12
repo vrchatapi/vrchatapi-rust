@@ -1,7 +1,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Age verification status of the user.  If the user is not age verified, the status is always `hidden` and cannot be changed. If the user is age verified and is 18+, the status can be changed to either `hidden` or `plus18`. The current user profile can be checked reliably for 18+ status using the `isAdult` member.  Older responses carried a third value, `verified`, which VRChat no longer returns.
+/// Age verification status of the user.  If the user is not age verified, the status is always `hidden` and cannot be changed. If the user is age verified and is 18+, the status can be changed to either `hidden` or `18+`. The current user profile can be checked reliably for 18+ status using the `isAdult` member.  Older responses carried a third value, `verified`, which VRChat no longer returns.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum AgeVerificationStatus {
     #[serde(rename = "18+")]

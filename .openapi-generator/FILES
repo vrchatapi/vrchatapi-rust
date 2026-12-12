@@ -642,9 +642,7 @@ docs/WebsocketInstanceQueueJoinedEncoded.md
 docs/WebsocketInstanceQueueReady.md
 docs/WebsocketInstanceQueueReadyEncoded.md
 docs/WebsocketMessage.md
-docs/WebsocketMessageError.md
 docs/WebsocketMessageUnknown.md
-docs/WebsocketMessageUntyped.md
 docs/WebsocketModifiedImageUpdate.md
 docs/WebsocketModifiedImageUpdateEncoded.md
 docs/WebsocketNotification.md
@@ -1330,9 +1328,7 @@ src/models/websocket_instance_queue_joined_encoded.rs
 src/models/websocket_instance_queue_ready.rs
 src/models/websocket_instance_queue_ready_encoded.rs
 src/models/websocket_message.rs
-src/models/websocket_message_error.rs
 src/models/websocket_message_unknown.rs
-src/models/websocket_message_untyped.rs
 src/models/websocket_modified_image_update.rs
 src/models/websocket_modified_image_update_encoded.rs
 src/models/websocket_notification.rs

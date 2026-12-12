@@ -1,7 +1,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// A websocket message whose `type` has no schema of its own.
+/// A websocket message whose `type` has no schema of its own, or an error, which carries `err` and no `type`.
 #[serde_with::serde_as]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct WebsocketMessageUnknown {
@@ -13,16 +13,19 @@ pub struct WebsocketMessageUnknown {
         skip_serializing_if = "Option::is_none"
     )]
     pub content: Option<Option<serde_json::Value>>,
-    #[serde(rename = "type")]
-    pub r#type: String,
+    #[serde(rename = "err", skip_serializing_if = "Option::is_none")]
+    pub err: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
 }
 
 impl WebsocketMessageUnknown {
-    /// A websocket message whose `type` has no schema of its own.
-    pub fn new(r#type: String) -> WebsocketMessageUnknown {
+    /// A websocket message whose `type` has no schema of its own, or an error, which carries `err` and no `type`.
+    pub fn new() -> WebsocketMessageUnknown {
         WebsocketMessageUnknown {
             content: None,
-            r#type,
+            err: None,
+            r#type: None,
         }
     }
 }
