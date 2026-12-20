@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **display_name** | **String** |  | 
+**override_cooldown** | **bool** |  | 
 **reverted** | **bool** |  | 
 **updated_at** | **chrono::DateTime<chrono::FixedOffset>** |  | 
 

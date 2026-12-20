@@ -41,6 +41,9 @@ pub struct World {
     pub id: String,
     #[serde(rename = "imageUrl")]
     pub image_url: String,
+    /// The display name of each instance, keyed by instance ID.
+    #[serde(rename = "instanceNames", skip_serializing_if = "Option::is_none")]
+    pub instance_names: Option<std::collections::HashMap<String, String>>,
     /// Will always be an empty list when unauthenticated.
     #[serde(rename = "instances", skip_serializing_if = "Option::is_none")]
     pub instances: Option<Vec<Vec<serde_json::Value>>>,
@@ -150,6 +153,7 @@ impl World {
             heat,
             id,
             image_url,
+            instance_names: None,
             instances: None,
             is_hype_train_eligible: None,
             labs_publication_date,

@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **heat** | **i32** |  | [default to 0]
 **id** | **String** | WorldID be \"offline\" on User profiles if you are not friends with that user. | 
 **image_url** | **String** |  | 
+**instance_names** | Option<**std::collections::HashMap<String, String>**> | The display name of each instance, keyed by instance ID. | [optional]
 **instances** | Option<[**Vec<Vec<serde_json::Value>>**](Vec.md)> | Will always be an empty list when unauthenticated. | [optional]
 **is_hype_train_eligible** | Option<**bool**> |  | [optional]
 **labs_publication_date** | **String** |  | 

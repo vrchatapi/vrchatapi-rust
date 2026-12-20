@@ -14,9 +14,8 @@ pub struct Jam {
     pub is_visible: bool,
     #[serde(rename = "moreInfo")]
     pub more_info: String,
-    /// One of: - submissions_open - closed
     #[serde(rename = "state")]
-    pub state: String,
+    pub state: models::JamState,
     #[serde(rename = "stateChangeDates")]
     pub state_change_dates: models::JamStateChangeDates,
     #[serde(
@@ -40,7 +39,7 @@ impl Jam {
         id: String,
         is_visible: bool,
         more_info: String,
-        state: String,
+        state: models::JamState,
         state_change_dates: models::JamStateChangeDates,
         submission_content_gate_date: Option<chrono::DateTime<chrono::FixedOffset>>,
         submission_content_gated: bool,

@@ -359,7 +359,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_recent_worlds
 
-> Vec<models::LimitedWorld> get_recent_worlds(featured, sort, n, order, offset, search, tag, notag, release_status, max_unity_version, min_unity_version, platform, user_id)
+> Vec<models::World> get_recent_worlds(featured, sort, n, order, offset, search, tag, notag, release_status, max_unity_version, min_unity_version, platform, user_id)
 List Recent Worlds
 
 Search and list recently visited worlds by query filters.
@@ -385,7 +385,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**Vec<models::LimitedWorld>**](LimitedWorld.md)
+[**Vec<models::World>**](World.md)
 
 ### Authorization
 

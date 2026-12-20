@@ -845,7 +845,7 @@ pub async fn get_recent_worlds(
     min_unity_version: Option<&str>,
     platform: Option<&str>,
     user_id: Option<&str>,
-) -> Result<Vec<models::LimitedWorld>, Error<GetRecentWorldsError>> {
+) -> Result<Vec<models::World>, Error<GetRecentWorldsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_featured = featured;
     let p_query_sort = sort;
@@ -925,8 +925,8 @@ pub async fn get_recent_worlds(
         }
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::LimitedWorld&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::LimitedWorld&gt;`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::World&gt;`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::World&gt;`")))),
         }
     } else {
         let content = resp.text().await?;

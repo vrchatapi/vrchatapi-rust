@@ -92,6 +92,11 @@ pub struct Instance {
         skip_serializing_if = "Option::is_none"
     )]
     pub dominant_language: Option<Option<String>>,
+    /// The `iconUrl` of each entry in `friendOccupants`, in the same order.
+    #[serde(rename = "friendIcons", skip_serializing_if = "Option::is_none")]
+    pub friend_icons: Option<Vec<String>>,
+    #[serde(rename = "friendOccupants", skip_serializing_if = "Option::is_none")]
+    pub friend_occupants: Option<Vec<models::InstanceFriendOccupant>>,
     /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
     #[serde(rename = "friends", skip_serializing_if = "Option::is_none")]
     pub friends: Option<String>,
@@ -266,6 +271,8 @@ impl Instance {
             display_name: None,
             display_vibe_id: None,
             dominant_language: None,
+            friend_icons: None,
+            friend_occupants: None,
             friends: None,
             full,
             game_server_version: None,

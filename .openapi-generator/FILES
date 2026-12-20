@@ -352,6 +352,7 @@ docs/InstanceDiscoveryCapacityLimit.md
 docs/InstanceDiscoveryMode.md
 docs/InstanceDiscoveryPlatform.md
 docs/InstanceDiscoveryWorldPool.md
+docs/InstanceFriendOccupant.md
 docs/InstanceHypeTrain.md
 docs/InstanceOptions.md
 docs/InstancePlatforms.md
@@ -382,6 +383,7 @@ docs/InviteMessageType.md
 docs/InviteRequest.md
 docs/InviteResponse.md
 docs/Jam.md
+docs/JamState.md
 docs/JamStateChangeDates.md
 docs/JamSubmission.md
 docs/JamsApi.md
@@ -1047,6 +1049,7 @@ src/models/instance_discovery_capacity_limit.rs
 src/models/instance_discovery_mode.rs
 src/models/instance_discovery_platform.rs
 src/models/instance_discovery_world_pool.rs
+src/models/instance_friend_occupant.rs
 src/models/instance_hype_train.rs
 src/models/instance_options.rs
 src/models/instance_platforms.rs
@@ -1074,6 +1077,7 @@ src/models/invite_message_type.rs
 src/models/invite_request.rs
 src/models/invite_response.rs
 src/models/jam.rs
+src/models/jam_state.rs
 src/models/jam_state_change_dates.rs
 src/models/jam_submission.rs
 src/models/join_group_request.rs

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **id** | **String** |  | 
 **is_visible** | **bool** |  | 
 **more_info** | **String** |  | 
-**state** | **String** | One of: - submissions_open - closed | 
+**state** | [**models::JamState**](JamState.md) |  | 
 **state_change_dates** | [**models::JamStateChangeDates**](JamStateChangeDates.md) |  | 
 **submission_content_gate_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | 
 **submission_content_gated** | **bool** |  | 

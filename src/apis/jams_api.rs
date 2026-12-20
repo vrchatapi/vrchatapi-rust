@@ -33,6 +33,7 @@ pub enum GetJamSubmissionsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetJamsError {
+    Status400(models::Error),
     Status401(models::Error),
     UnknownValue(serde_json::Value),
 }
@@ -228,15 +229,36 @@ pub async fn get_jam_submissions(
 pub async fn get_jams(
     configuration: &configuration::Configuration,
     r#type: Option<&str>,
+    states: Option<Vec<models::JamState>>,
 ) -> Result<Vec<models::Jam>, Error<GetJamsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_type = r#type;
+    let p_query_states = states;
 
     let uri_str = format!("{}/jams", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_type {
         req_builder = req_builder.query(&[("type", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_states {
+        req_builder = match "multi" {
+            "multi" => req_builder.query(
+                &param_value
+                    .into_iter()
+                    .map(|p| ("states".to_owned(), p.to_string()))
+                    .collect::<Vec<(std::string::String, std::string::String)>>(),
+            ),
+            _ => req_builder.query(&[(
+                "states",
+                &param_value
+                    .into_iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]),
+        };
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());

@@ -107,7 +107,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_jams
 
-> Vec<models::Jam> get_jams(r#type)
+> Vec<models::Jam> get_jams(r#type, states)
 Show jams list
 
 Lists World Jams or Avatar Jams, both currently running and ones that have ended.  `isActive` is used to select only active or already ended jams.  `type` is used to select only world or avatar jams, and can only take `world` or `avatar`. ``
@@ -118,6 +118,7 @@ Lists World Jams or Avatar Jams, both currently running and ones that have ended
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **r#type** | Option<**String**> | Only show jams of this type (`avatar` or `world`). |  |
+**states** | Option<[**Vec<models::JamState>**](Models__JamState.md)> | Only show jams in one of these states. |  |
 
 ### Return type
 
