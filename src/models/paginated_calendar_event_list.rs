@@ -8,6 +8,9 @@ pub struct PaginatedCalendarEventList {
     /// Whether there are more results after this page.
     #[serde(rename = "hasNext", skip_serializing_if = "Option::is_none")]
     pub has_next: Option<bool>,
+    /// The cursor for the next page.
+    #[serde(rename = "nextCursor", skip_serializing_if = "Option::is_none")]
+    pub next_cursor: Option<String>,
     #[serde(rename = "results", skip_serializing_if = "Option::is_none")]
     pub results: Option<Vec<models::CalendarEvent>>,
     /// The total number of results that the query would return if there were no pagination.
@@ -20,6 +23,7 @@ impl PaginatedCalendarEventList {
     pub fn new() -> PaginatedCalendarEventList {
         PaginatedCalendarEventList {
             has_next: None,
+            next_cursor: None,
             results: None,
             total_count: None,
         }

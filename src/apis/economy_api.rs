@@ -144,10 +144,21 @@ pub enum GetLicenseGroupError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_licenses`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetLicensesError {
+    Status400(models::Error),
+    Status401(models::Error),
+    Status403(String),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_product_listing`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetProductListingError {
+    Status400(models::Error),
     Status401(models::Error),
     UnknownValue(serde_json::Value),
 }
@@ -1143,7 +1154,7 @@ pub async fn get_economy_subscriptions(
     subscriber_id: &str,
     n: Option<i32>,
     offset: Option<i32>,
-) -> Result<Vec<serde_json::Value>, Error<GetEconomySubscriptionsError>> {
+) -> Result<Vec<models::EconomySubscription>, Error<GetEconomySubscriptionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_subscriber_id = subscriber_id;
     let p_query_n = n;
@@ -1181,8 +1192,8 @@ pub async fn get_economy_subscriptions(
         }
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;serde_json::Value&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;serde_json::Value&gt;`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::EconomySubscription&gt;`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::EconomySubscription&gt;`")))),
         }
     } else {
         let content = resp.text().await?;
@@ -1252,14 +1263,111 @@ pub async fn get_license_group(
     }
 }
 
+/// Returns licenses by owner, holder, or what they are for.
+pub async fn get_licenses(
+    configuration: &configuration::Configuration,
+    for_action: Option<models::LicenseAction>,
+    for_id: Option<&str>,
+    for_type: Option<models::LicenseType>,
+    is_active: Option<bool>,
+    license_holder: Option<&str>,
+    license_holder_id: Option<&str>,
+    owner_id: Option<&str>,
+    n: Option<i32>,
+    offset: Option<i32>,
+) -> Result<Vec<models::HeldLicense>, Error<GetLicensesError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_for_action = for_action;
+    let p_query_for_id = for_id;
+    let p_query_for_type = for_type;
+    let p_query_is_active = is_active;
+    let p_query_license_holder = license_holder;
+    let p_query_license_holder_id = license_holder_id;
+    let p_query_owner_id = owner_id;
+    let p_query_n = n;
+    let p_query_offset = offset;
+
+    let uri_str = format!("{}/licenses", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_for_action {
+        req_builder = req_builder.query(&[("forAction", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_for_id {
+        req_builder = req_builder.query(&[("forId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_for_type {
+        req_builder = req_builder.query(&[("forType", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_is_active {
+        req_builder = req_builder.query(&[("isActive", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_license_holder {
+        req_builder = req_builder.query(&[("licenseHolder", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_license_holder_id {
+        req_builder = req_builder.query(&[("licenseHolderId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_owner_id {
+        req_builder = req_builder.query(&[("ownerId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_n {
+        req_builder = req_builder.query(&[("n", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_offset {
+        req_builder = req_builder.query(&[("offset", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        if configuration.debug {
+            log::debug!("get_licenses returned: {content}");
+        }
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::HeldLicense&gt;`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::HeldLicense&gt;`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        if configuration.debug {
+            log::debug!("get_licenses returned: {content}");
+        }
+        let entity: Option<GetLicensesError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
 /// Gets a product listing
 pub async fn get_product_listing(
     configuration: &configuration::Configuration,
     product_id: &str,
+    hydrate_products: Option<bool>,
+    hydrate_stores: Option<bool>,
     hydrate: Option<bool>,
 ) -> Result<models::ProductListing, Error<GetProductListingError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_product_id = product_id;
+    let p_query_hydrate_products = hydrate_products;
+    let p_query_hydrate_stores = hydrate_stores;
     let p_query_hydrate = hydrate;
 
     let uri_str = format!(
@@ -1269,6 +1377,12 @@ pub async fn get_product_listing(
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_query_hydrate_products {
+        req_builder = req_builder.query(&[("hydrateProducts", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_hydrate_stores {
+        req_builder = req_builder.query(&[("hydrateStores", &param_value.to_string())]);
+    }
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
     }

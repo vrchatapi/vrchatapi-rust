@@ -111,13 +111,20 @@ pub enum GetSystemTimeError {
     UnknownValue(serde_json::Value),
 }
 
-/// Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+/// Returns the permissions granted to the current user.
 pub async fn get_assigned_permissions(
     configuration: &configuration::Configuration,
-) -> Result<Vec<models::Permission>, Error<GetAssignedPermissionsError>> {
+    condensed: Option<bool>,
+) -> Result<models::AssignedPermissions, Error<GetAssignedPermissionsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_condensed = condensed;
+
     let uri_str = format!("{}/auth/permissions", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_query_condensed {
+        req_builder = req_builder.query(&[("condensed", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -140,8 +147,8 @@ pub async fn get_assigned_permissions(
         }
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::Permission&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::Permission&gt;`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AssignedPermissions`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AssignedPermissions`")))),
         }
     } else {
         let content = resp.text().await?;

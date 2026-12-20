@@ -65,6 +65,8 @@ pub struct World {
     pub occupants: Option<i32>,
     #[serde(rename = "organization")]
     pub organization: String,
+    #[serde(rename = "pendingUpload", skip_serializing_if = "Option::is_none")]
+    pub pending_upload: Option<bool>,
     #[serde(rename = "popularity")]
     pub popularity: i32,
     #[serde(
@@ -162,6 +164,7 @@ impl World {
             namespace: None,
             occupants: None,
             organization,
+            pending_upload: None,
             popularity,
             preview_youtube_id: None,
             private_occupants: None,

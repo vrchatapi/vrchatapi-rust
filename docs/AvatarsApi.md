@@ -143,7 +143,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_avatar
 
-> models::Avatar get_avatar(avatar_id)
+> models::Avatar get_avatar(avatar_id, get_listing_data)
 Get Avatar
 
 Get information about a specific Avatar.
@@ -154,6 +154,7 @@ Get information about a specific Avatar.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **avatar_id** | **String** | Must be a valid avatar ID. | [required] |
+**get_listing_data** | Option<**bool**> |  |  |
 
 ### Return type
 

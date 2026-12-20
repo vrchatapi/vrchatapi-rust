@@ -2019,6 +2019,7 @@ pub async fn search_users(
     developer_type: Option<&str>,
     sort: Option<models::UserSearchSort>,
     custom_fields: Option<&str>,
+    fuzzy: Option<bool>,
     n: Option<i32>,
     offset: Option<i32>,
     is_internal_variant: Option<bool>,
@@ -2028,6 +2029,7 @@ pub async fn search_users(
     let p_query_developer_type = developer_type;
     let p_query_sort = sort;
     let p_query_custom_fields = custom_fields;
+    let p_query_fuzzy = fuzzy;
     let p_query_n = n;
     let p_query_offset = offset;
     let p_query_is_internal_variant = is_internal_variant;
@@ -2046,6 +2048,9 @@ pub async fn search_users(
     }
     if let Some(ref param_value) = p_query_custom_fields {
         req_builder = req_builder.query(&[("customFields", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_fuzzy {
+        req_builder = req_builder.query(&[("fuzzy", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_n {
         req_builder = req_builder.query(&[("n", &param_value.to_string())]);

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **for_action** | [**models::LicenseAction**](LicenseAction.md) |  | 
-**for_id** | **String** | Either a AvatarID, LicenseGroupID, PermissionID or ProductID. This depends on the `forType` field. | 
+**for_id** | **String** | The ID of what the license is for, of the type given by `forType`. | 
 **for_name** | **String** |  | 
 **for_type** | [**models::LicenseType**](LicenseType.md) |  | 
 

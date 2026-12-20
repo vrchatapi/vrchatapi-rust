@@ -5,6 +5,7 @@
 | Name | Value |
 |---- | -----|
 | Have | have |
+| Interest | interest |
 | Wear | wear |
 
 

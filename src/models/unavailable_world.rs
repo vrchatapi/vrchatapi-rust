@@ -1,7 +1,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Stands in for a world the API will not describe. `name` and `authorName` are `???`, `imageUrl` is empty, and the counts are `0`.
+/// A world that is no longer available.
 #[serde_with::serde_as]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UnavailableWorld {
@@ -25,7 +25,7 @@ pub struct UnavailableWorld {
 }
 
 impl UnavailableWorld {
-    /// Stands in for a world the API will not describe. `name` and `authorName` are `???`, `imageUrl` is empty, and the counts are `0`.
+    /// A world that is no longer available.
     pub fn new(
         author_name: String,
         capacity: i32,

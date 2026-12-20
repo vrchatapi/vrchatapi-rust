@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **display_name** | **String** |  | 
 **id** | **String** |  | 
 **image_id** | Option<**String**> |  | [optional]
+**item_type** | Option<**String**> |  | [optional][default to bundle]
 **license_id** | Option<**String**> |  | [optional]
 **product_type** | [**models::ProductType**](ProductType.md) |  | 
 

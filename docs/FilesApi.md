@@ -433,7 +433,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_files
 
-> Vec<models::File> get_files(tag, user_id, n, offset)
+> Vec<models::File> get_files(gallery_id, tag, user_id, n, offset)
 List Files
 
 Returns a list of files
@@ -443,6 +443,7 @@ Returns a list of files
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**gallery_id** | Option<**String**> | The avatar whose gallery to list. Required when `tag` is `avatargallery`. |  |
 **tag** | Option<**String**> | Tag, for example \"icon\" or \"gallery\", not included by default. |  |
 **user_id** | Option<**String**> | UserID, will always generate a 500 permission error. |  |
 **n** | Option<**i32**> | The number of objects to return. |  |[default to 60]

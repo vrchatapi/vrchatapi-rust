@@ -33,6 +33,7 @@ docs/ApiConfigMinSupportedClientBuildNumber.md
 docs/ApiConfigOfflineAnalysis.md
 docs/ApiConfigProfileDefaults.md
 docs/ApiHealth.md
+docs/AssignedPermissions.md
 docs/AuthenticationApi.md
 docs/Avatar.md
 docs/AvatarList.md
@@ -73,6 +74,7 @@ docs/CalendarEventUserInterest.md
 docs/ChangeUserTagsRequest.md
 docs/ChangeWorldTagsRequest.md
 docs/CheckDeviceCodeRequest.md
+docs/CondensedPermissionsValue.md
 docs/ContentFilter.md
 docs/CosmeticItemType.md
 docs/CreateAvatarModerationRequest.md
@@ -135,11 +137,13 @@ docs/EconomyPayoutEligibility.md
 docs/EconomyPayoutList.md
 docs/EconomyPayoutStatus.md
 docs/EconomyStatus.md
+docs/EconomySubscription.md
 docs/EmojiId.md
 docs/EquipInventoryItemRequest.md
 docs/Error.md
 docs/Favorite.md
 docs/FavoriteGroup.md
+docs/FavoriteGroupAvatar.md
 docs/FavoriteGroupContents.md
 docs/FavoriteGroupContentsItem.md
 docs/FavoriteGroupContentsItemAvatar.md
@@ -281,6 +285,7 @@ docs/GroupTransferable.md
 docs/GroupTransferableRequirements.md
 docs/GroupUserVisibility.md
 docs/GroupsApi.md
+docs/HeldLicense.md
 docs/HypeTrain.md
 docs/HypeTrainLevel.md
 docs/ImageAnimationStyle.md
@@ -561,6 +566,7 @@ docs/TwoFactorAuthType.md
 docs/TwoFactorEmailCode.md
 docs/TwoFactorRecoveryCode.md
 docs/TwoFactorRecoveryCodes.md
+docs/UnavailableAvatar.md
 docs/UnavailableWorld.md
 docs/UnityPackage.md
 docs/UpdateAssetReviewNotesRequest.md
@@ -675,6 +681,7 @@ docs/WebsocketUserUpdateEncoded.md
 docs/WebsocketUserUpdateUser.md
 docs/World.md
 docs/WorldFavoriteList.md
+docs/WorldFeedback.md
 docs/WorldMetadata.md
 docs/WorldMetadataValue.md
 docs/WorldPublishStatus.md
@@ -738,6 +745,7 @@ src/models/api_config_min_supported_client_build_number.rs
 src/models/api_config_offline_analysis.rs
 src/models/api_config_profile_defaults.rs
 src/models/api_health.rs
+src/models/assigned_permissions.rs
 src/models/avatar.rs
 src/models/avatar_list.rs
 src/models/avatar_moderation.rs
@@ -775,6 +783,7 @@ src/models/calendar_event_user_interest.rs
 src/models/change_user_tags_request.rs
 src/models/change_world_tags_request.rs
 src/models/check_device_code_request.rs
+src/models/condensed_permissions_value.rs
 src/models/content_filter.rs
 src/models/cosmetic_item_type.rs
 src/models/create_avatar_moderation_request.rs
@@ -836,11 +845,13 @@ src/models/economy_payout_eligibility.rs
 src/models/economy_payout_list.rs
 src/models/economy_payout_status.rs
 src/models/economy_status.rs
+src/models/economy_subscription.rs
 src/models/emoji_id.rs
 src/models/equip_inventory_item_request.rs
 src/models/error.rs
 src/models/favorite.rs
 src/models/favorite_group.rs
+src/models/favorite_group_avatar.rs
 src/models/favorite_group_contents.rs
 src/models/favorite_group_contents_item.rs
 src/models/favorite_group_contents_item_avatar.rs
@@ -978,6 +989,7 @@ src/models/group_search_sort.rs
 src/models/group_transferable.rs
 src/models/group_transferable_requirements.rs
 src/models/group_user_visibility.rs
+src/models/held_license.rs
 src/models/hype_train.rs
 src/models/hype_train_level.rs
 src/models/image_animation_style.rs
@@ -1250,6 +1262,7 @@ src/models/two_factor_auth_type.rs
 src/models/two_factor_email_code.rs
 src/models/two_factor_recovery_code.rs
 src/models/two_factor_recovery_codes.rs
+src/models/unavailable_avatar.rs
 src/models/unavailable_world.rs
 src/models/unity_package.rs
 src/models/update_asset_review_notes_request.rs
@@ -1363,6 +1376,7 @@ src/models/websocket_user_update_encoded.rs
 src/models/websocket_user_update_user.rs
 src/models/world.rs
 src/models/world_favorite_list.rs
+src/models/world_feedback.rs
 src/models/world_metadata.rs
 src/models/world_metadata_value.rs
 src/models/world_publish_status.rs

@@ -114,6 +114,7 @@ pub enum GetFileDataUploadStatusError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetFilesError {
+    Status400(models::Error),
     Status401(models::Error),
     UnknownValue(serde_json::Value),
 }
@@ -907,12 +908,14 @@ pub async fn get_file_data_upload_status(
 /// Returns a list of files
 pub async fn get_files(
     configuration: &configuration::Configuration,
+    gallery_id: Option<&str>,
     tag: Option<&str>,
     user_id: Option<&str>,
     n: Option<i32>,
     offset: Option<i32>,
 ) -> Result<Vec<models::File>, Error<GetFilesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_gallery_id = gallery_id;
     let p_query_tag = tag;
     let p_query_user_id = user_id;
     let p_query_n = n;
@@ -921,6 +924,9 @@ pub async fn get_files(
     let uri_str = format!("{}/files", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_query_gallery_id {
+        req_builder = req_builder.query(&[("galleryId", &param_value.to_string())]);
+    }
     if let Some(ref param_value) = p_query_tag {
         req_builder = req_builder.query(&[("tag", &param_value.to_string())]);
     }

@@ -7,7 +7,7 @@ pub struct FavoriteGroupContentsItemAvatar {
     #[serde(flatten)]
     pub favorite_group_contents_item_base: models::FavoriteGroupContentsItemBase,
     #[serde(rename = "avatar", skip_serializing_if = "Option::is_none")]
-    pub avatar: Option<models::Avatar>,
+    pub avatar: Option<models::FavoriteGroupAvatar>,
     #[serde(rename = "type", default)]
     pub r#type: Type,
 }

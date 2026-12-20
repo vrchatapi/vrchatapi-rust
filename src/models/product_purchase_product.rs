@@ -15,6 +15,8 @@ pub struct ProductPurchaseProduct {
         skip_serializing_if = "Option::is_none"
     )]
     pub image_id: Option<Option<String>>,
+    #[serde(rename = "itemType", skip_serializing_if = "Option::is_none")]
+    pub item_type: Option<String>,
     #[serde(
         rename = "licenseId",
         default,
@@ -36,6 +38,7 @@ impl ProductPurchaseProduct {
             display_name,
             id,
             image_id: None,
+            item_type: None,
             license_id: None,
             product_type,
         }

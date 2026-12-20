@@ -44,6 +44,7 @@ pub enum EnqueueImpostorError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAvatarError {
+    Status400(models::Error),
     Status401(models::Error),
     Status404(models::Error),
     UnknownValue(serde_json::Value),
@@ -339,9 +340,11 @@ pub async fn enqueue_impostor(
 pub async fn get_avatar(
     configuration: &configuration::Configuration,
     avatar_id: &str,
+    get_listing_data: Option<bool>,
 ) -> Result<models::Avatar, Error<GetAvatarError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_avatar_id = avatar_id;
+    let p_query_get_listing_data = get_listing_data;
 
     let uri_str = format!(
         "{}/avatars/{avatarId}",
@@ -350,6 +353,9 @@ pub async fn get_avatar(
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_query_get_listing_data {
+        req_builder = req_builder.query(&[("getListingData", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }

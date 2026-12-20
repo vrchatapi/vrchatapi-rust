@@ -22,18 +22,21 @@ Method | HTTP request | Description
 
 ## get_assigned_permissions
 
-> Vec<models::Permission> get_assigned_permissions()
+> models::AssignedPermissions get_assigned_permissions(condensed)
 Get Assigned Permissions
 
-Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+Returns the permissions granted to the current user.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**condensed** | Option<**bool**> | Return an object keyed by permission name instead of a list. |  |
 
 ### Return type
 
-[**Vec<models::Permission>**](Permission.md)
+[**models::AssignedPermissions**](AssignedPermissions.md)
 
 ### Authorization
 

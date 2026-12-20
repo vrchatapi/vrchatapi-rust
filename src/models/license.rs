@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 pub struct License {
     #[serde(rename = "forAction")]
     pub for_action: models::LicenseAction,
-    /// Either a AvatarID, LicenseGroupID, PermissionID or ProductID. This depends on the `forType` field.
+    /// The ID of what the license is for, of the type given by `forType`.
     #[serde(rename = "forId")]
     pub for_id: String,
     #[serde(rename = "forName")]

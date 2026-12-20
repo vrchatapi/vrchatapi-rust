@@ -16,6 +16,7 @@ Method | HTTP request | Description
 [**get_favorited_worlds**](WorldsApi.md#get_favorited_worlds) | **GET** /worlds/favorites | List Favorited Worlds
 [**get_recent_worlds**](WorldsApi.md#get_recent_worlds) | **GET** /worlds/recent | List Recent Worlds
 [**get_world**](WorldsApi.md#get_world) | **GET** /worlds/{worldId} | Get World by ID
+[**get_world_feedback**](WorldsApi.md#get_world_feedback) | **GET** /worlds/{worldId}/{versionId}/feedback | Get World Feedback
 [**get_world_instance**](WorldsApi.md#get_world_instance) | **GET** /worlds/{worldId}/{instanceId} | Get World Instance
 [**get_world_metadata**](WorldsApi.md#get_world_metadata) | **GET** /worlds/{worldId}/metadata | Get World Metadata
 [**get_world_publish_status**](WorldsApi.md#get_world_publish_status) | **GET** /worlds/{worldId}/publish | Get World Publish Status
@@ -420,6 +421,37 @@ Name | Type | Description  | Required | Notes
 ### Authorization
 
 No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_world_feedback
+
+> models::WorldFeedback get_world_feedback(world_id, version_id)
+Get World Feedback
+
+Returns the report totals for a version of a world the caller owns.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**world_id** | **String** | Must be a valid world ID. | [required] |
+**version_id** | **i32** | Version ID of the asset. | [required] |
+
+### Return type
+
+[**models::WorldFeedback**](WorldFeedback.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
 
 ### HTTP request headers
 

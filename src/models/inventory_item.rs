@@ -6,14 +6,13 @@ use serde::{Deserialize, Serialize};
 pub struct InventoryItem {
     #[serde(rename = "acquisition", skip_serializing_if = "Option::is_none")]
     pub acquisition: Option<String>,
-    /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the `working-copy` link in `info.x-links`, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as `info.x-agents` asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  `info.description` has the rest of the project's guidance.
     #[serde(
         rename = "attribution",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub attribution: Option<Option<serde_json::Value>>,
+    pub attribution: Option<Option<models::GlobalInventoryItemAttribution>>,
     #[serde(rename = "collections")]
     pub collections: Vec<String>,
     #[serde(rename = "created_at")]
@@ -53,6 +52,13 @@ pub struct InventoryItem {
     pub item_type_label: String,
     #[serde(rename = "last_equipped", skip_serializing_if = "Option::is_none")]
     pub last_equipped: Option<std::collections::HashMap<String, serde_json::Value>>,
+    #[serde(
+        rename = "last_equipped_at",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_equipped_at: Option<Option<chrono::DateTime<chrono::FixedOffset>>>,
     #[serde(rename = "metadata")]
     pub metadata: models::InventoryMetadata,
     #[serde(rename = "name")]
@@ -122,6 +128,7 @@ impl InventoryItem {
             item_type,
             item_type_label,
             last_equipped: None,
+            last_equipped_at: None,
             metadata,
             name,
             quantifiable,

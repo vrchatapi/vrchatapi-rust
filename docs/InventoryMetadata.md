@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **gradient_start** | Option<**String**> | Six hexadecimal digits, without a leading `#`. | [optional]
 **image_url** | Option<**String**> |  | [optional]
 **inventory_items_to_instantiate** | Option<**Vec<String>**> | Only in bundles | [optional]
-**mask_tag** | Option<**String**> |  | [optional]
+**mask_tag** | Option<[**models::ImageMask**](ImageMask.md)> |  | [optional]
 **prop_id** | Option<**String**> |  | [optional]
 **prop_kind** | Option<**i32**> |  | [optional]
 **viewfinder_bundle_id** | Option<**String**> |  | [optional]

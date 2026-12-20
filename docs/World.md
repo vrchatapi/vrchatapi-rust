@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **namespace** | Option<**String**> |  | [optional]
 **occupants** | Option<**i32**> | Will always be `0` when unauthenticated. | [optional][default to 0]
 **organization** | **String** |  | [default to vrchat]
+**pending_upload** | Option<**bool**> |  | [optional]
 **popularity** | **i32** |  | [default to 0]
 **preview_youtube_id** | Option<**String**> |  | [optional]
 **private_occupants** | Option<**i32**> | Will always be `0` when unauthenticated. | [optional][default to 0]

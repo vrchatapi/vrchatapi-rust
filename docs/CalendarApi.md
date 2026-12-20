@@ -104,7 +104,7 @@ Name | Type | Description  | Required | Notes
 **minimum_remaining_minutes** | Option<**i32**> | Filter for calendar event discovery. |  |
 **upcoming_offset_minutes** | Option<**i32**> | Filter for calendar event discovery. |  |
 **n** | Option<**i32**> | The number of objects to return. |  |[default to 60]
-**next_cursor** | Option<**String**> | Cursor returned from previous calendar discovery queries (see nextCursor property of the schema CalendarEventDiscovery). |  |
+**next_cursor** | Option<**String**> | The `nextCursor` from the previous page. |  |
 **require_linked_instance** | Option<**bool**> |  |  |
 **upcoming_sort** | Option<[**CalendarEventDiscoverySort**](CalendarEventDiscoverySort.md)> |  |  |
 
@@ -316,7 +316,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_group_calendar_events
 
-> models::PaginatedCalendarEventList get_group_calendar_events(group_id, date, n, offset, limit, after, sort)
+> models::PaginatedCalendarEventList get_group_calendar_events(group_id, date, n, offset, limit, after, next_cursor, sort)
 List a group's calendar events
 
 Get a list of a group's calendar events
@@ -332,6 +332,7 @@ Name | Type | Description  | Required | Notes
 **offset** | Option<**i32**> | A zero-based offset from the default object sorting from where search results start. |  |
 **limit** | Option<**i32**> | The maximum number of entries to get. |  |
 **after** | Option<**chrono::DateTime<chrono::FixedOffset>**> | Only return events starting after this date. |  |
+**next_cursor** | Option<**String**> | The `nextCursor` from the previous page. |  |
 **sort** | Option<**String**> |  |  |
 
 ### Return type

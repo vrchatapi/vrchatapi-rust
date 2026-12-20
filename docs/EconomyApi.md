@@ -21,6 +21,7 @@ Method | HTTP request | Description
 [**get_economy_status**](EconomyApi.md#get_economy_status) | **GET** /economy/status | Get Economy Status
 [**get_economy_subscriptions**](EconomyApi.md#get_economy_subscriptions) | **GET** /economy/subscriptions | List Economy Subscriptions
 [**get_license_group**](EconomyApi.md#get_license_group) | **GET** /licenseGroups/{licenseGroupId} | Get License Group
+[**get_licenses**](EconomyApi.md#get_licenses) | **GET** /licenses | Get Licenses
 [**get_product_listing**](EconomyApi.md#get_product_listing) | **GET** /listing/{productId} | Get Product Listing
 [**get_product_listing_alternate**](EconomyApi.md#get_product_listing_alternate) | **GET** /products/{productId} | Get Product Listing (alternate)
 [**get_product_listing_products**](EconomyApi.md#get_product_listing_products) | **GET** /listing/{productId}/products | Get Product Listing Products
@@ -494,7 +495,7 @@ This endpoint does not need any parameter.
 
 ## get_economy_subscriptions
 
-> Vec<serde_json::Value> get_economy_subscriptions(subscriber_id, n, offset)
+> Vec<models::EconomySubscription> get_economy_subscriptions(subscriber_id, n, offset)
 List Economy Subscriptions
 
 List a subscriber's economy subscriptions.
@@ -510,7 +511,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**Vec<serde_json::Value>**](serde_json::Value.md)
+[**Vec<models::EconomySubscription>**](EconomySubscription.md)
 
 ### Authorization
 
@@ -554,9 +555,47 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_licenses
+
+> Vec<models::HeldLicense> get_licenses(for_action, for_id, for_type, is_active, license_holder, license_holder_id, owner_id, n, offset)
+Get Licenses
+
+Returns licenses by owner, holder, or what they are for.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**for_action** | Option<[**LicenseAction**](LicenseAction.md)> |  |  |
+**for_id** | Option<**String**> | The ID of what the license is for, of the type given by `forType`. |  |
+**for_type** | Option<[**LicenseType**](LicenseType.md)> |  |  |
+**is_active** | Option<**bool**> |  |  |
+**license_holder** | Option<**String**> | Set to `me` to list the current user's licenses. |  |
+**license_holder_id** | Option<**String**> |  |  |
+**owner_id** | Option<**String**> |  |  |
+**n** | Option<**i32**> | The number of objects to return. |  |[default to 60]
+**offset** | Option<**i32**> | A zero-based offset from the default object sorting from where search results start. |  |
+
+### Return type
+
+[**Vec<models::HeldLicense>**](HeldLicense.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, text/plain
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_product_listing
 
-> models::ProductListing get_product_listing(product_id, hydrate)
+> models::ProductListing get_product_listing(product_id, hydrate_products, hydrate_stores, hydrate)
 Get Product Listing
 
 Gets a product listing
@@ -567,6 +606,8 @@ Gets a product listing
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **product_id** | **String** | Must be a valid product ID. | [required] |
+**hydrate_products** | Option<**bool**> | Include each listing's products in its `hydratedProducts`. |  |
+**hydrate_stores** | Option<**bool**> |  |  |
 **hydrate** | Option<**bool**> | Populates some fields and changes types of others for certain objects. |  |
 
 ### Return type
@@ -918,7 +959,7 @@ Name | Type | Description  | Required | Notes
 **store_id** | **String** |  | [required] |
 **hydrate_context** | Option<**bool**> |  |  |
 **hydrate_listings** | Option<**bool**> | Listings fields will be populated. |  |
-**hydrate_products** | Option<**bool**> | Products fields will be populated. |  |
+**hydrate_products** | Option<**bool**> | Include each listing's products in its `hydratedProducts`. |  |
 
 ### Return type
 

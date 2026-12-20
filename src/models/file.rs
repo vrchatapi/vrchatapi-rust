@@ -4,8 +4,13 @@ use serde::{Deserialize, Serialize};
 #[serde_with::serde_as]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct File {
-    #[serde(rename = "animationStyle", skip_serializing_if = "Option::is_none")]
-    pub animation_style: Option<models::ImageAnimationStyle>,
+    #[serde(
+        rename = "animationStyle",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub animation_style: Option<Option<models::ImageAnimationStyle>>,
     #[serde(rename = "extension")]
     pub extension: String,
     /// The number of frames for animated spritesheet images.
@@ -29,6 +34,8 @@ pub struct File {
     pub modified_thumbnail_file_name: Option<String>,
     #[serde(rename = "name")]
     pub name: String,
+    #[serde(rename = "order", skip_serializing_if = "Option::is_none")]
+    pub order: Option<i32>,
     /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
     #[serde(rename = "ownerId")]
     pub owner_id: String,
@@ -59,6 +66,7 @@ impl File {
             mime_type,
             modified_thumbnail_file_name: None,
             name,
+            order: None,
             owner_id,
             tags,
             versions,

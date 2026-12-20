@@ -28,8 +28,13 @@ pub struct InventoryMetadata {
         skip_serializing_if = "Option::is_none"
     )]
     pub inventory_items_to_instantiate: Option<Vec<String>>,
-    #[serde(rename = "maskTag", skip_serializing_if = "Option::is_none")]
-    pub mask_tag: Option<String>,
+    #[serde(
+        rename = "maskTag",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mask_tag: Option<Option<models::ImageMask>>,
     #[serde(rename = "propId", skip_serializing_if = "Option::is_none")]
     pub prop_id: Option<String>,
     #[serde(rename = "propKind", skip_serializing_if = "Option::is_none")]

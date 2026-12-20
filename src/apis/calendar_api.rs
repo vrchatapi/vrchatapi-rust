@@ -705,6 +705,7 @@ pub async fn get_group_calendar_events(
     offset: Option<i32>,
     limit: Option<i32>,
     after: Option<chrono::DateTime<chrono::FixedOffset>>,
+    next_cursor: Option<&str>,
     sort: Option<&str>,
 ) -> Result<models::PaginatedCalendarEventList, Error<GetGroupCalendarEventsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
@@ -714,6 +715,7 @@ pub async fn get_group_calendar_events(
     let p_query_offset = offset;
     let p_query_limit = limit;
     let p_query_after = after;
+    let p_query_next_cursor = next_cursor;
     let p_query_sort = sort;
 
     let uri_str = format!(
@@ -737,6 +739,9 @@ pub async fn get_group_calendar_events(
     }
     if let Some(ref param_value) = p_query_after {
         req_builder = req_builder.query(&[("after", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_next_cursor {
+        req_builder = req_builder.query(&[("nextCursor", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_sort {
         req_builder = req_builder.query(&[("sort", &param_value.to_string())]);
