@@ -12,6 +12,8 @@ pub struct InfoPushDataContentSourceInstanceDiscoverParams {
     pub capacity_limit: Option<models::InstanceDiscoveryCapacityLimit>,
     #[serde(rename = "groupHosted", skip_serializing_if = "Option::is_none")]
     pub group_hosted: Option<bool>,
+    #[serde(rename = "groupId", skip_serializing_if = "Option::is_none")]
+    pub group_id: Option<Vec<String>>,
     #[serde(rename = "maxOccupants", skip_serializing_if = "Option::is_none")]
     pub max_occupants: Option<i32>,
     #[serde(rename = "minOccupants", skip_serializing_if = "Option::is_none")]
@@ -45,6 +47,7 @@ impl InfoPushDataContentSourceInstanceDiscoverParams {
             boost: None,
             capacity_limit: None,
             group_hosted: None,
+            group_id: None,
             max_occupants: None,
             min_occupants: None,
             min_spots_left: None,
