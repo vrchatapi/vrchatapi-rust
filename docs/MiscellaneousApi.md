@@ -283,7 +283,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_info_push_content
 
-> models::InfoPushContent get_info_push_content(entry_id, n, next_cursor)
+> models::InfoPushContent get_info_push_content(entry_id, n, next_cursor, language_code)
 Get Content Shelf Results
 
 Runs the `contentSource` of a `ContentShelf` entry and returns its results. It runs the source's own `params`, including filters the account may not pass to the source's endpoint directly.
@@ -296,6 +296,7 @@ Name | Type | Description  | Required | Notes
 **entry_id** | **String** | The ID of a `ContentShelf` entry. | [required] |
 **n** | Option<**i32**> | The number of results to return. Only a content source with `pagination` pages. |  |
 **next_cursor** | Option<**String**> | The `nextCursor` of the previous page. Only a content source with `pagination` pages. |  |
+**language_code** | Option<**String**> |  |  |
 
 ### Return type
 

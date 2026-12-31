@@ -598,11 +598,13 @@ pub async fn get_info_push_content(
     entry_id: &str,
     n: Option<i32>,
     next_cursor: Option<&str>,
+    language_code: Option<&str>,
 ) -> Result<models::InfoPushContent, Error<GetInfoPushContentError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_entry_id = entry_id;
     let p_query_n = n;
     let p_query_next_cursor = next_cursor;
+    let p_query_language_code = language_code;
 
     let uri_str = format!(
         "{}/infoPush/{entryId}/content",
@@ -616,6 +618,9 @@ pub async fn get_info_push_content(
     }
     if let Some(ref param_value) = p_query_next_cursor {
         req_builder = req_builder.query(&[("nextCursor", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_language_code {
+        req_builder = req_builder.query(&[("languageCode", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());

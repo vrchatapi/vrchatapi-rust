@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**allow_group_join_prompt** | Option<**bool**> |  | [optional]
 **banner_id** | Option<**String**> |  | [optional]
 **description** | Option<**String**> |  | [optional]
 **icon_id** | Option<**String**> |  | [optional]

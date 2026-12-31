@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**access_type** | Option<[**models::CalendarEventAccess**](CalendarEventAccess.md)> |  | [optional]
 **category** | Option<**String**> |  | [optional]
 **close_instance_after_end_minutes** | Option<**i32**> |  | [optional]
 **description** | Option<**String**> |  | [optional]

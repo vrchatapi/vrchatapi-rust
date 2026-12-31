@@ -4,6 +4,8 @@ use serde::{Deserialize, Serialize};
 #[serde_with::serde_as]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UpdateCalendarEventRequest {
+    #[serde(rename = "accessType", skip_serializing_if = "Option::is_none")]
+    pub access_type: Option<models::CalendarEventAccess>,
     #[serde(rename = "category", skip_serializing_if = "Option::is_none")]
     pub category: Option<String>,
     #[serde(
@@ -66,6 +68,7 @@ pub struct UpdateCalendarEventRequest {
 impl UpdateCalendarEventRequest {
     pub fn new() -> UpdateCalendarEventRequest {
         UpdateCalendarEventRequest {
+            access_type: None,
             category: None,
             close_instance_after_end_minutes: None,
             description: None,

@@ -5,6 +5,11 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UpdateGroupRequest {
     #[serde(
+        rename = "allowGroupJoinPrompt",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_group_join_prompt: Option<bool>,
+    #[serde(
         rename = "bannerId",
         default,
         with = "::serde_with::rust::double_option",
@@ -47,6 +52,7 @@ pub struct UpdateGroupRequest {
 impl UpdateGroupRequest {
     pub fn new() -> UpdateGroupRequest {
         UpdateGroupRequest {
+            allow_group_join_prompt: None,
             banner_id: None,
             description: None,
             icon_id: None,
