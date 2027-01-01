@@ -17,7 +17,7 @@ Method | HTTP request | Description
 > delete_print(print_id)
 Delete Print
 
-Returns a print.
+Deletes a print. The file holding its image is not deleted with it.
 
 ### Parameters
 

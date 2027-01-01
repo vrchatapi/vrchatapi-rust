@@ -4,8 +4,13 @@ use serde::{Deserialize, Serialize};
 #[serde_with::serde_as]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Avatar {
-    #[serde(rename = "acknowledgements", skip_serializing_if = "Option::is_none")]
-    pub acknowledgements: Option<String>,
+    #[serde(
+        rename = "acknowledgements",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub acknowledgements: Option<Option<String>>,
     /// Only present for the avatar author on avatars under active review.
     #[serde(
         rename = "activeAssetReviewId",

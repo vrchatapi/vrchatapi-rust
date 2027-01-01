@@ -83,7 +83,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_impostor
 
-> delete_impostor(avatar_id)
+> models::DeleteImpostorResult delete_impostor(avatar_id)
 Delete generated Impostor
 
 Delete generated Impostor for that avatar.
@@ -97,7 +97,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
- (empty response body)
+[**models::DeleteImpostorResult**](DeleteImpostorResult.md)
 
 ### Authorization
 

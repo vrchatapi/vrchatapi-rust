@@ -109,6 +109,7 @@ docs/CurrentUser.md
 docs/CurrentUserLoginResponse.md
 docs/CurrentUserPresence.md
 docs/DeclineGroupInviteRequest.md
+docs/DeleteImpostorResult.md
 docs/DeveloperType.md
 docs/DeviceAuthApproveRequest.md
 docs/DeviceAuthApproveResponse.md
@@ -818,6 +819,7 @@ src/models/current_user.rs
 src/models/current_user_login_response.rs
 src/models/current_user_presence.rs
 src/models/decline_group_invite_request.rs
+src/models/delete_impostor_result.rs
 src/models/developer_type.rs
 src/models/device_auth_approve_request.rs
 src/models/device_auth_approve_response.rs

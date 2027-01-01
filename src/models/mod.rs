@@ -210,6 +210,8 @@ pub mod current_user_presence;
 pub use self::current_user_presence::CurrentUserPresence;
 pub mod decline_group_invite_request;
 pub use self::decline_group_invite_request::DeclineGroupInviteRequest;
+pub mod delete_impostor_result;
+pub use self::delete_impostor_result::DeleteImpostorResult;
 pub mod developer_type;
 pub use self::developer_type::DeveloperType;
 pub mod device_auth_approve_request;

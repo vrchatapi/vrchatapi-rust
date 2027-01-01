@@ -10,6 +10,7 @@ use tokio_util::codec::{BytesCodec, FramedRead};
 #[serde(untagged)]
 pub enum DeletePrintError {
     Status401(models::Error),
+    Status404(models::Error),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,7 +48,7 @@ pub enum UploadPrintError {
     UnknownValue(serde_json::Value),
 }
 
-/// Returns a print.
+/// Deletes a print. The file holding its image is not deleted with it.
 pub async fn delete_print(
     configuration: &configuration::Configuration,
     print_id: &str,
